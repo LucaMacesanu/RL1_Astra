@@ -33,7 +33,13 @@ Raspberry Pi~4, which runs the policy. The robot, with its 8S battery, weighs
 the trunk. Joints run PD control on the controllers with
 $k_p = 50, 50, 80$\,N\,m/rad and $k_d = 2.0, 2.0, 3.2$\,N\,m\,s/rad
 (ab/ad, hip, knee), under a 30\,N\,m torque cap.
-\TODO{cost, materials / manufacturing (3D printed?), joint ranges, policy rate}
+Policies run at 50\,Hz and output joint position targets for these PD loops.
+\TODO{cost, materials / manufacturing}
+
+\textbf{Simulation model.} We import \Astra's URDF into
+mjlab, a GPU-parallel simulator built on MuJoCo Warp, with a 5\,ms
+physics step. The model was first built from CAD (17\,kg, centred COM) and later
+corrected to the measured mass and COM.
 
 \subsection{Actuator identification}
 \label{sec:pace}
@@ -49,8 +55,13 @@ damping and delay that make the simulated joint reproduce the measured
 trajectory under the same commands. We compare against a damped-spring model
 (the PD loop with the nominal friction from the robot configuration) and against
 no actuator model.
-\TODO{state the objective precisely; which runs were used for fitting vs
-held out (12 runs collected, 8 held out)}
+We collected 12 runs (three per leg, at two amplitudes), fitted on one full-amplitude
+run per leg and scored on the remaining 8. The fit gives armature 0.014/0.012/0.001\,kg\,m$^2$,
+Coulomb friction 0.75/0.42/2.5\,N\,m and viscous damping 0.10/0.14/0\,N\,m\,s/rad
+(hip/thigh/knee), and a delay between logged command and motion of about 0\,ms.
+At the policy gains the joints have a bandwidth of about 4--5\,Hz, and below 2\,Hz
+they lag the command by a roughly constant 50\,ms, mostly from the ratio $k_d/k_p$.
+\TODO{state the CMA-ES objective (joint-position MSE over the run?)}
 
 \subsection{Reference motion: coded IK trot}
 \label{sec:coded}
@@ -61,18 +72,38 @@ gait on the robot, covering forward walking, turning and curves; for example the
 forward clip moves the robot 1.0\,m in 6.3\,s
 (Fig.~\ref{fig:sim}a). These clips serve as both a baseline and the reference
 motions for imitation.
-\TODO{how foot trajectories are generated; gait parameters}
+The clips are recorded at 50\,fps from the joint encoders and the IMU, with the
+trunk's planar position from leg odometry, and cover forward (35 clips), forward with
+turning (33), turning in place (30), backward (14) and sideways (17) walking, plus one
+synthetic hold-still clip. Every tenth clip of each type is held out.
+\TODO{how the IK foot trajectories are generated; gait parameters}
 
 \subsection{PPO: learning a gait from rewards}
 \label{sec:ppo}
 
-Our first approach follows the standard recipe of~\cite{rudin2022learning}:
-PPO~\cite{schulman2017ppo} trains a policy that tracks a commanded base velocity,
-with additional reward terms that shape the gait and penalize torque. Training
-uses 4,096 parallel robots and a rough-terrain curriculum
-(Fig.~\ref{fig:sim}b).
-\TODO{simulator, observation and action spaces, reward terms and weights,
-domain randomization, network size, training time}
+Our first approach follows the recipe of~\cite{rudin2022learning}.
+The task is an MDP in which the policy tracks a commanded planar velocity
+$(v_x, v_y, \omega_z)$. The actor observes only what the robot measures: base
+angular velocity, projected gravity, the command, joint positions relative to
+the stance, joint velocities and the previous action (45 values), with uniform
+noise. The critic additionally receives the base linear velocity, foot contacts
+and, on rough terrain, a height scan. The action $a$ sets the joint target
+$q^* = q_0 + 0.25\,a$. The reward sums exponential velocity-tracking terms with
+penalties on vertical and angular base motion, joint acceleration, action rate,
+joint-limit violation, rated torque, foot slip and impacts, standing still under
+a zero command, and, for the deployed policy, five gait-shaping terms (diagonal
+pair synchrony, air-time variance, long swings, flight phases and an 8\,cm swing
+height) ramped in over iterations 100--500. The per-step reward is clipped at zero.
+
+We train with PPO~\cite{schulman2017ppo} (actor and critic MLPs 512--256--128,
+ELU; learning rate $10^{-3}$ adapted to a KL target of 0.01; clip 0.2;
+$\gamma=0.99$, $\lambda=0.95$) on 4,096 parallel robots, 24 steps per robot
+per iteration, for 1,500 iterations. A terrain curriculum (stairs, slopes, random
+rough ground, waves) promotes a robot only after a fall-free episode.
+Domain randomization covers ground friction, added mass and COM offset, PD gains,
+motor strength, action delay and pushes.
+Over about 20 training variants we changed the reward, the stance, the commands
+and the robot model; Section~\ref{sec:experiments} summarizes what this taught us.
 
 \subsection{SuperMimic: imitating the coded gait}
 \label{sec:supermimic}
@@ -81,14 +112,30 @@ Our second approach, SuperMimic~\cite{liao2026supermimic}, trains a policy
 $\pi_\theta$ to track the reference clips. It alternates three steps: (1) collect
 data in the simulator with the current policy; (2) fit a differentiable world
 model $f_\omega$ to the collected transitions; and (3) improve the policy by
-backpropagating the imitation objective through rollouts imagined with $f_\omega$.
-We add standing terms to the objective so the robot holds its nominal posture
-before and after a clip. Our latest variant (W\_clean) trains in a simulator
-with the PACE actuator parameters and the robot's measured mass and delay.
-\TODO{tracking objective, observations, which clips; standing terms; ED vs.\ W\_clean
-differences}
+backpropagating the imitation objective through short rollouts imagined with
+$f_\omega$, in the spirit of~\cite{hafner2020dreamer}.
+The policy is a goal encoder, which maps the next 10 reference frames to a
+32-dimensional latent, and a decoder, which maps the latent and a 10-step
+history of proprioception (420 values) to 12 joint targets
+($q^* = q_0 + s \odot a$, $s = 0.15$\,rad for hip and thigh, 0.094\,rad for the knee).
+The world model (three 2048-unit layers) takes the state, the action and the
+domain-randomization parameters; only the encoder and decoder run on the robot.
+
+An earlier SuperMimic policy, trained for 50k iterations, stood well on the
+robot but marched in place. The policy we tested on hardware (ED) fine-tunes it
+on \Astra's clips only, since dog motion-capture data pushed the hips into their
+hard stops, and adds all-joint tracking, a hip target term and a foot contact
+term to the tracking objective.
+Its successor W\_clean is trained from ED's 56k-iteration checkpoint to 80k
+iterations in a simulator with the PACE actuator model, the measured mass and
+COM, a 0--40\,ms action delay and hard-floor contact, and adds standing pose
+and height terms, joint-velocity tracking and a penalty on torques above 22\,N\,m.
+\TODO{training time / hardware (one GPU, 4,096 envs)}
 
 \subsection{Deployment}
 \label{sec:deploy}
-\TODO{policy export, control loop on the Pi, safety layer (torque cap,
-tilt cut-off, e-stop), how a test starts (held, then lowered)}
+Policies are exported to ONNX and run on the Raspberry Pi~4 inside our control
+server, which handles the CAN loop, homing, stand-up and sit-down, logs every
+cycle to a black box, and enforces the 30\,N\,m torque cap and a trunk-tilt
+abort. SuperMimic inference takes 7.6\,ms (median) on the Pi.
+\TODO{how a test starts (held, then lowered); e-stop}

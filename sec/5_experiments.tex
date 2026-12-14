@@ -36,7 +36,7 @@ angles on held-out runs. Averaged over the three joints, PACE reaches
 best model for every joint. The knee remains the hardest joint: its friction is
 large (1.9--2.6\,N\,m), and the belt adds compliance that the model does not
 contain.
-\TODO{per-leg table in the appendix? fitted parameter values}
+
 
 \subsection{Simulation}
 
@@ -67,7 +67,14 @@ without falls on all 131 clips (Fig.~\ref{fig:sim}c). The latest variant,
 W\_clean, trained with the PACE actuator model and the measured mass and delay,
 passes all our simulation checks with a peak joint torque of 19\,N\,m, below
 the 30\,N\,m cap.
-\TODO{define the simulation checks; tracking error numbers}
+Our simulation screen runs the hold-still clip and eight trot clips with domain
+randomization on and a 20\,ms delay, and accepts a checkpoint if it never falls,
+the feet lift less than 10\,mm while holding still, the hips stay within
+8$^\circ$ while holding and 22$^\circ$ in the clips, the peak torque stays below
+25\,N\,m, the median trot step lifts the feet more than 15\,mm, and the robot covers
+at least 70\% of the forward clip's distance. ED, which we tested on the robot, does
+not pass the torque limit (single-step peaks of 30\,N\,m). W\_clean passes, with a
+33\,mm step lift and 86\% of the clip distance.
 
 \subsection{Hardware}
 
@@ -120,7 +127,9 @@ the 30\,N\,m cap.
 Tab.~\ref{tab:hw} and Fig.~\ref{fig:hw} summarize the hardware tests.
 \TODO{protocol: number of trials per test, how distance and tilt were measured}
 
-\textbf{PPO.} With a zero velocity command, the PPO policy stands for 30\,s on a
+\textbf{PPO.} We tested the first released PPO policy (heading commands, rough
+terrain, 1,500 iterations) \TODO{confirm which PPO policy (v1 or v4 = O4) gave the
+$\approx$0\,m forward result}. With a zero velocity command, it stands for 30\,s on a
 hard floor with roll and pitch within $\pm1.5^\circ$ and absorbs small pushes.
 On a foam mattress it leans onto one diagonal and falls within seconds, and it
 does not produce forward motion ($\approx 0$\,m).
@@ -136,7 +145,26 @@ between the training model (17\,kg, centred COM) and the real robot (19.05\,kg,
 COM 4\,cm back). Adding standing terms to the objective reduced the pitch while
 turning from 12.1$^\circ$ to 5.9$^\circ$, and the policy turns 60$^\circ$ in place.
 
-\textbf{Discussion.} \TODO{Why does imitation transfer better than PPO here?
-E.g.\ the reference is a gait already known to work on the real hardware,
-so the policy stays close to feasible motions; PPO's gait exploits simulator
-details (narrow stance, unmodelled friction). What does the actuator model buy?}
+\textbf{Discussion.}
+Imitation transferred better than reward-based RL on \Astra. The reference clips
+are a gait the real robot already executes, so SuperMimic stays close to motions
+that are feasible on the hardware. PPO had to discover a gait from the reward,
+and our reward-design history shows how hard that is on a new robot:
+\begin{itemize}
+  \item \emph{Shaping terms get gamed.} Each term rewarding a gait feature was met
+  by the cheapest motion available: a foot-clearance reward produced stepping in
+  place, an air-time target produced hopping, and an 8\,cm swing-height target was
+  met by rolling the hip outward instead of bending the knee.
+  \item \emph{Torque costs fight tracking.} A rated-torque cost large enough to
+  matter stopped forward walking. The knee load followed the stance and body mass
+  more than any cost weight.
+  \item \emph{Reward clipping kills cold starts.} With the step reward clipped at
+  zero, a run whose penalties dominate early gets no learning signal and diverges.
+  Ramping penalties in fixed this.
+\end{itemize}
+The robot model mattered as much as the reward. The rear sag on hardware came from
+training at 17\,kg with a centred COM. In simulation, the PACE knee armature
+(0.001\,kg\,m$^2$) made the knee nearly massless and led SuperMimic runs to drift
+into a bent standing pose until we raised it to the robot team's estimate of
+0.015\,kg\,m$^2$.
+\TODO{trim to fit; W\_clean hardware result if tested}
