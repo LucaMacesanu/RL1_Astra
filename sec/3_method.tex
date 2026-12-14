@@ -1,0 +1,70 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/method_figure_v2.pdf}
+    \caption{\textbf{\Cartographer{} method overview.} \emph{Perceive:} a dynamic spatial map $\mathcal{M}_t$ (a spatio-temporal object graph over the scene; each object's node and its bounding box share a colour) is built online from the robot's observations. \emph{Plan:} the Agentic Planner queries $\mathcal{M}_t$ to turn the language query into a plan of skills and target ids; the Plan Harness steps through it, resolving each target id in $\mathcal{M}_t$ to a robot-relative pose. \emph{Act:} \PiAtlas{} acts on the subtask prompt with the target position appended. \emph{Reflect:} a spatial value function scores progress, and an exponential moving average of it decides completion; on a stall or failure, the rollout (frames and values) is kept in a short-term memory $\mathcal{R}_k$ and goes back to planning. Traces are from a real kitchen rollout (``pick up the T'' succeeds, ``close the drawer'' stalls).}
+    \label{fig:method}
+\end{figure*}
+
+\subsection{System Overview}
+\Cartographer{} runs a perceive--plan--act--reflect loop (Fig.~\ref{fig:method}).
+\textbf{Perceive} (Sec.~\ref{sec:perceive}): from the robot's observations $o_t$, the mapper maintains a dynamic spatial map $\mathcal{M}_t$ whose nodes are objects with their 3D positions and observed frames.
+\textbf{Plan} (Sec.~\ref{sec:plan}): given a language instruction $\ell$, the Agentic Planner queries $\mathcal{M}_t$ and writes a plan $\mathcal{P} = \{(s_k, \mathrm{id}_k)\}_{k=1}^{K}$ that pairs each skill $s_k$ with a target object or location $\mathrm{id}_k$; the Plan Harness resolves each $\mathrm{id}_k$ in $\mathcal{M}_t$ to a robot-relative pose $p_k$.
+\textbf{Act} (Sec.~\ref{sec:act}): \PiAtlas{} executes the skill as $a_t = \pi(o_t, s_k, p_k)$.
+\textbf{Reflect} (Sec.~\ref{sec:reflect}): the Monitor scores value as $v_t = f(o_t, s_k, p_k)$; on success the Plan Harness moves on to step $k{+}1$, and on failure a rollout report $\mathcal{R}_k = \{v_{1:t}, o_{1:t}\}$ returns to the Agentic Planner, which replans.
+
+\subsection{Perceive: Dynamic Spatial Representation}
+\label{sec:perceive}
+For the planner and policy to act on objects, the spatial representation shown in Fig.~\ref{fig:method} \textbf{Perceive} must be accurate, interactable, and dynamic.
+SuperMap~\cite{supermap} is the closest fit: it maintains a spatio-temporal map of open-vocabulary object instances, prunes objects that are moved or removed, and lets a vision-language model query the map, including its history.
+SuperMap, however, targets language-guided navigation on a mobile base, where scene changes are detected from perception alone.
+In mobile manipulation, many changes are caused by the robot itself, often while its gripper occludes the object.
+We therefore build on SuperMap's object-level design and add two capabilities:
+(1) it uses the robot's gripper state and current subtask to carry held objects, place them on release, and track objects placed inside containers such as drawers and fridges; and
+(2) it supplies the manipulation policy with the 3D position of the target object together with its subtask.
+The map keeps the clearest view of each object, so the planner can compare similar objects to disambiguate the target.
+
+
+\subsection{Plan: Agentic Planner}
+\label{sec:plan}
+As illustrated in Fig.~\ref{fig:method} \textbf{Plan}, the planner is an LLM agent with three tools: \emph{query map}, which retrieves objects from the map, by name or by their relation to another object, together with their clearest views; \emph{view frames}, which retrieves camera frames from the current rollout; and \emph{primitives}, a small set of non-policy motions (move forward or sideways by a given distance, home the robot).
+Given the instruction $\ell$, the LLM queries the map, uses the returned images to reject false-positive detections and to disambiguate among similar objects, and writes a plan $\mathcal{P}=\{(s_k,\mathrm{id}_k)\}_{k=1}^{K}$ over the skills that \PiAtlas{} can execute.
+The Plan Harness, a lightweight rule-based component, then manages the execution of the plan, so that the LLM is called again only when a step fails: at each step it resolves $\mathrm{id}_k$ in $\mathcal{M}_t$ to a robot-relative pose $p_k$, issues $(s_k, p_k)$ to \PiAtlas{}, and advances when the Reflect stage reports success.
+On a failure or stall it returns a rollout report $\mathcal{R}_k$ to the LLM, containing the subtask's value trace and access to its frames~\cite{bumble}. The LLM can then diagnose the failure, override a false alarm, retry from a different base configuration using the primitives, or replan.
+
+\subsection{Act: Spatially Grounded VLA}
+\label{sec:act}
+Fig.~\ref{fig:method} \textbf{Act} shows \textbf{\PiAtlas{}}, a single policy that executes every skill in the plan. Because each skill is specified by both what to do and where, the policy must accept a spatial target alongside its instruction. We therefore fully fine-tune $\pi_{0.5}$ from its base checkpoint with a prompt that appends the target's position in the robot's base frame, $p_k = (x, y, z) \in \mathbb{R}^3$ in meters, written as text after the subtask instruction $s_k$ (e.g., ``open the fridge''). From the head camera, both wrist cameras, and the 22-dimensional joint state $q_t$, which together form $o_t$, the policy predicts a chunk of $H$ absolute 22-dimensional joint targets, $a_{t:t+H} = \pi_\theta(o_t, s_k, p_k)$.
+
+\textbf{Spatial targets for training.} To learn this conditioning, every training sample must pair a subtask with the target pose the system would supply at test time. Ordinary teleoperated demonstrations contain no such poses, so we recover them from maps built retroactively for each recording (Sec.~\ref{sec:data}). Each subtask segment is labeled with one target according to its skill: the destination for \textit{go to}; the object in the gripper for \textit{pick}, \textit{handoff}, and \textit{operate}; the resting place or receptacle for \textit{place}; and the handle's contact point for \textit{open} and \textit{close}.
+
+\subsection{Reflect: Monitor}
+\label{sec:reflect}
+The Monitor (Fig.~\ref{fig:method} \textbf{Reflect}) decides when the Plan Harness
+advances and when to issue the report $\mathcal{R}_k$. Both decisions use a
+value function estimator (VFE)
+\begin{equation}
+  (v_t,\, v_{t+\Delta}) = f(o_{t-h:t},\, s_k,\, p_k),
+\end{equation}
+which estimates the progress of the current subtask, $v_t \in [0, 1]$ (one minus
+the normalized time remaining), from the past $h = 8$\,s of observations, the
+instruction and, in the spatial variant, the target $p_k$. As in
+RECAP~\cite{pistar06}, each output is a distribution over discretized value bins
+and failed segments are labeled $0$. Unlike RECAP, the VFE conditions on history,
+which separates the onset of a subtask from its completion, and an auxiliary head
+predicts the value $\Delta = 1$\,s ahead, trained to match the current head's
+stop-gradient estimate at $t+\Delta$~\cite{zheng2026value}; only $v_t$ is used at
+inference.
+
+A subtask is complete when the smoothed estimate $\tilde{v}_t$ exceeds a threshold
+$\theta$, and is flagged for intervention when the accumulated shortfall of
+$\tilde{v}_t$ below the value curve of a successful run of 90th-percentile
+duration exceeds $\delta$.
+
+% @Archit we are leaving dagger out of the this paper. For the next paper (CoRL 27) I plan on looking at continual learning at deploymnent time, and that will just have to be part of it then.
+
+\subsection{Data Generation}
+\label{sec:data}
+In order to train policies grounded on spatial cues, a dataset is necessary that includes them. This is somewhat challenging, as in normal data collection schemes the teleoperator does not start with a mapping phase. To address this, we map each demonstration post hoc and record the position of each subtask's target relative to the robot. An assumption is made that during the course of the demonstration objects are not moved unless by the robot. Thus a target of interest observed for the first time at time step 30 is assumed to have been there at the beginning of the demonstration as well.

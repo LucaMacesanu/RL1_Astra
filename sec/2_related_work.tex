@@ -1,0 +1,19 @@
+\section{Related Work}
+\label{sec:related_work}
+
+\textbf{Spatial memory for mobile manipulation.}
+Spatio-temporal maps and scene graphs keep an up-to-date, queryable record of
+objects in changing scenes~\cite{supermap, dejaview}. BUMBLE~\cite{bumble} and
+DynaMem~\cite{dynamem} let a VLM plan over such memories but act through
+hand-designed skills, while learned policies either rely on a pre-scanned static
+reconstruction~\cite{mobipi} or take dense latent maps as input~\cite{sbp, serf}.
+\Cartographer keeps the memory and the planner, executes every skill with one
+learned policy, and gives that policy only a robot-relative target pose.
+
+\textbf{Long-horizon VLAs.}
+$\pi_{0.5}$~\cite{pi05}, MEM~\cite{mem}, and $\pi_{0.7}$~\cite{pi07} carry
+long-horizon context in language subtasks, language memory, or subgoal images,
+and RECAP~\cite{pistar06} learns a value function to improve a VLA from
+experience. We build on $\pi_{0.5}$ and a RECAP-style value function, but move
+long-horizon structure into an agentic planner and give the policy an explicit
+spatial target.

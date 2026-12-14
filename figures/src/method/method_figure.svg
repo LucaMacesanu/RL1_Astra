@@ -1,0 +1,431 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="7.16in" height="3.008in" viewBox="0 0 1428 600" font-family="'Times New Roman', 'Nimbus Roman', 'Liberation Serif', Times, serif">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker>
+<marker id="arr_red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0473F"/></marker>
+<marker id="arr_grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6b6b"/></marker>
+<marker id="arr_blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F9BBB"/></marker>
+</defs>
+<rect x="0.0" y="0.0" width="1428.0" height="600.0" rx="0" fill="white" stroke="none" stroke-width="0" />
+<g id="perceive" inkscape:groupmode="layer" inkscape:label="Perceive">
+<rect x="8.0" y="8.0" width="444.0" height="584.0" rx="14" fill="#F1F9FC" stroke="#9a9a9a" stroke-width="1.2" />
+<text x="230.0" y="36.0" font-size="25" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222" >Perceive</text>
+<rect x="20.0" y="50.0" width="420.0" height="40.0" rx="8" fill="white" stroke="#222222" stroke-width="1.3" />
+<text x="30.0" y="76.0" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-weight='bold'>Query <tspan font-style='italic'>ℓ</tspan>:</tspan> <tspan font-style='italic'>“Put the T block into the kitchen drawer.”</tspan></text>
+<rect x="20.0" y="100.0" width="200.0" height="78.0" rx="8" fill="white" stroke="#222222" stroke-width="1.3" />
+<clipPath id="clip14"><rect x="26" y="106" width="118" height="66" rx="4"/></clipPath>
+<image x="26" y="106" width="118" height="66" href="assets/obs_head.jpg" xlink:href="assets/obs_head.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip14)"/>
+<rect x="26.0" y="106.0" width="118.0" height="66.0" rx="4" fill="none" stroke="#222222" stroke-width="1.2" />
+<text x="152.0" y="126.0" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >obs <tspan font-style='italic'>o<tspan baseline-shift='sub' font-size='12'>t</tspan></tspan></text>
+<text x="152.0" y="146.0" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >head + wrist</text>
+<text x="152.0" y="162.0" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >cameras</text>
+<rect x="228.0" y="100.0" width="212.0" height="78.0" rx="8" fill="white" stroke="#222222" stroke-width="1.3" />
+<text x="238.0" y="126.0" font-size="17" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >proprio <tspan font-style='italic'>q<tspan baseline-shift='sub' font-size='12'>t</tspan></tspan> ∈ ℝ<tspan baseline-shift='super' font-size='11'>22</tspan></text>
+<rect x="240.0" y="154.0" width="5.6" height="14.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="248.4" y="146.0" width="5.6" height="22.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="256.8" y="159.0" width="5.6" height="9.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="265.2" y="142.0" width="5.6" height="26.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="273.6" y="151.0" width="5.6" height="17.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="282.0" y="156.0" width="5.6" height="12.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="290.4" y="144.0" width="5.6" height="24.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="298.8" y="149.0" width="5.6" height="19.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="307.2" y="160.0" width="5.6" height="8.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="315.6" y="147.0" width="5.6" height="21.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="324.0" y="153.0" width="5.6" height="15.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="332.4" y="143.0" width="5.6" height="25.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="340.8" y="157.0" width="5.6" height="11.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="349.2" y="150.0" width="5.6" height="18.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="357.6" y="145.0" width="5.6" height="23.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="366.0" y="158.0" width="5.6" height="10.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="374.4" y="152.0" width="5.6" height="16.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="382.8" y="148.0" width="5.6" height="20.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="391.2" y="155.0" width="5.6" height="13.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="399.6" y="142.0" width="5.6" height="26.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="408.0" y="159.0" width="5.6" height="9.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="416.4" y="151.0" width="5.6" height="17.0" rx="1" fill="#C0E5EF" stroke="#222222" stroke-width="0.6" />
+<rect x="20.0" y="188.0" width="420.0" height="400.0" rx="10" fill="white" stroke="#222222" stroke-width="1.3" />
+<text x="30.0" y="210.0" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >Dynamic spatial map <tspan font-style='italic'>ℳ<tspan baseline-shift='sub' font-size='12'>t</tspan></tspan></text>
+<clipPath id="bev"><rect x="28" y="339.3955555555556" width="404" height="240.60444444444445" rx="6"/></clipPath>
+<image x="28" y="339.3955555555556" width="404" height="240.60444444444445" href="assets/kitchen_bev.jpg" xlink:href="assets/kitchen_bev.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#bev)"/>
+<rect x="28.0" y="339.4" width="404.0" height="240.6" rx="6" fill="none" stroke="#222222" stroke-width="1.2" />
+<line x1="57.8" y1="294.0" x2="208.5" y2="411.2" stroke="#5F676D" stroke-width="1.2" stroke-dasharray="2.5,2.5" />
+<line x1="146.8" y1="318.0" x2="243.8" y2="479.4" stroke="#3F9BBB" stroke-width="1.2" stroke-dasharray="2.5,2.5" />
+<line x1="133.5" y1="258.0" x2="248.1" y2="485.1" stroke="#D9686A" stroke-width="1.2" stroke-dasharray="2.5,2.5" />
+<line x1="222.4" y1="260.0" x2="237.8" y2="386.7" stroke="#D9AE2B" stroke-width="1.2" stroke-dasharray="2.5,2.5" />
+<line x1="267.8" y1="312.0" x2="269.8" y2="414.8" stroke="#4FAE8C" stroke-width="1.2" stroke-dasharray="2.5,2.5" />
+<line x1="332.2" y1="256.0" x2="278.2" y2="398.6" stroke="#8F969B" stroke-width="1.2" stroke-dasharray="2.5,2.5" />
+<line x1="402.2" y1="298.0" x2="303.8" y2="386.7" stroke="#6AAE52" stroke-width="1.2" stroke-dasharray="2.5,2.5" />
+<line x1="57.8" y1="286.0" x2="146.8" y2="310.0" stroke="#8a9aa3" stroke-width="1.3"  />
+<line x1="133.5" y1="250.0" x2="146.8" y2="310.0" stroke="#8a9aa3" stroke-width="1.3"  />
+<line x1="146.8" y1="310.0" x2="267.8" y2="304.0" stroke="#8a9aa3" stroke-width="1.3"  />
+<line x1="222.4" y1="252.0" x2="267.8" y2="304.0" stroke="#8a9aa3" stroke-width="1.3"  />
+<line x1="267.8" y1="304.0" x2="332.2" y2="248.0" stroke="#8a9aa3" stroke-width="1.3"  />
+<line x1="267.8" y1="304.0" x2="402.2" y2="290.0" stroke="#8a9aa3" stroke-width="1.3"  />
+<line x1="332.2" y1="248.0" x2="402.2" y2="290.0" stroke="#8a9aa3" stroke-width="1.3"  />
+<line x1="57.8" y1="286.0" x2="222.4" y2="252.0" stroke="#8a9aa3" stroke-width="1.3"  />
+<circle cx="57.8" cy="286.0" r="7.5" fill="#5F676D" stroke="#222222" stroke-width="1.1"/>
+<text x="57.8" y="273.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" paint-order="stroke" stroke="white" stroke-width="3">robot</text>
+<circle cx="146.8" cy="310.0" r="7.5" fill="#3F9BBB" stroke="#222222" stroke-width="1.1"/>
+<text x="146.8" y="297.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" paint-order="stroke" stroke="white" stroke-width="3">drawer</text>
+<circle cx="133.5" cy="250.0" r="7.5" fill="#D9686A" stroke="#222222" stroke-width="1.1"/>
+<text x="133.5" y="237.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" paint-order="stroke" stroke="white" stroke-width="3">T block</text>
+<circle cx="222.4" cy="252.0" r="7.5" fill="#D9AE2B" stroke="#222222" stroke-width="1.1"/>
+<text x="222.4" y="239.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" paint-order="stroke" stroke="white" stroke-width="3">shelf</text>
+<circle cx="267.8" cy="304.0" r="7.5" fill="#4FAE8C" stroke="#222222" stroke-width="1.1"/>
+<text x="267.8" y="291.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" paint-order="stroke" stroke="white" stroke-width="3">cabinets</text>
+<circle cx="332.2" cy="248.0" r="7.5" fill="#8F969B" stroke="#222222" stroke-width="1.1"/>
+<text x="332.2" y="235.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" paint-order="stroke" stroke="white" stroke-width="3">microwave</text>
+<circle cx="402.2" cy="290.0" r="7.5" fill="#6AAE52" stroke="#222222" stroke-width="1.1"/>
+<text x="402.2" y="277.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" paint-order="stroke" stroke="white" stroke-width="3">fridge</text>
+<rect x="201.0" y="411.2" width="15.0" height="34.7" rx="2" fill="#5F676D" stroke="#5F676D" stroke-width="2.0" fill-opacity="0.16"/>
+<rect x="231.5" y="479.4" width="24.5" height="28.1" rx="2" fill="#3F9BBB" stroke="#3F9BBB" stroke-width="2.0" fill-opacity="0.16"/>
+<rect x="243.8" y="485.1" width="8.7" height="8.1" rx="2" fill="#D9686A" stroke="#D9686A" stroke-width="2.0" fill-opacity="0.16"/>
+<rect x="223.7" y="386.7" width="28.1" height="43.1" rx="2" fill="#D9AE2B" stroke="#D9AE2B" stroke-width="2.0" fill-opacity="0.16"/>
+<rect x="251.8" y="414.8" width="35.9" height="21.5" rx="2" fill="#4FAE8C" stroke="#4FAE8C" stroke-width="2.0" fill-opacity="0.16"/>
+<rect x="267.4" y="398.6" width="21.5" height="15.6" rx="2" fill="#8F969B" stroke="#8F969B" stroke-width="2.0" fill-opacity="0.16"/>
+<rect x="290.7" y="386.7" width="26.0" height="43.1" rx="2" fill="#6AAE52" stroke="#6AAE52" stroke-width="2.0" fill-opacity="0.16"/>
+<circle cx="242.9" cy="501.0" r="10" fill="none" stroke="#222222" stroke-width="4.4"/>
+<line x1="248.9" y1="501.0" x2="257.9" y2="501.0" stroke="#222222" stroke-width="4.4"  />
+<line x1="236.9" y1="501.0" x2="227.9" y2="501.0" stroke="#222222" stroke-width="4.4"  />
+<line x1="242.9" y1="507.0" x2="242.9" y2="516.0" stroke="#222222" stroke-width="4.4"  />
+<line x1="242.9" y1="495.0" x2="242.9" y2="486.0" stroke="#222222" stroke-width="4.4"  />
+<circle cx="242.9" cy="501.0" r="10" fill="none" stroke="#F2C94C" stroke-width="2.4"/>
+<line x1="248.9" y1="501.0" x2="257.9" y2="501.0" stroke="#F2C94C" stroke-width="2.4"  />
+<line x1="236.9" y1="501.0" x2="227.9" y2="501.0" stroke="#F2C94C" stroke-width="2.4"  />
+<line x1="242.9" y1="507.0" x2="242.9" y2="516.0" stroke="#F2C94C" stroke-width="2.4"  />
+<line x1="242.9" y1="495.0" x2="242.9" y2="486.0" stroke="#F2C94C" stroke-width="2.4"  />
+<text x="259.9" y="491.0" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#F2C94C" stroke="#222222" stroke-width="3" paint-order="stroke"><tspan font-style='italic'>p<tspan baseline-shift='sub' font-size='11'>k</tspan></tspan></text>
+<g id="plan" inkscape:groupmode="layer" inkscape:label="Plan">
+<rect x="458.0" y="8.0" width="306.0" height="584.0" rx="14" fill="#FFF4F4" stroke="#9a9a9a" stroke-width="1.2" />
+<text x="611.0" y="36.0" font-size="25" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222" >Plan</text>
+<rect x="470.0" y="50.0" width="282.0" height="162.0" rx="10" fill="#FFC5C5" stroke="#222222" stroke-width="1.6" />
+<text x="611.0" y="78.0" font-size="21" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222" >Agentic Planner</text>
+<rect x="480.0" y="88.0" width="262.0" height="116.0" rx="6" fill="white" stroke="#c98d8d" stroke-width="1.0" />
+<text x="488.0" y="104.1" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#8c3b3b" >report</text>
+<text x="488.0" y="127.3" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#8c3b3b" >query map</text>
+<text x="488.0" y="150.5" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#8c3b3b" >compare images</text>
+<text x="488.0" y="173.7" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#8c3b3b" >select object</text>
+<text x="488.0" y="196.9" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#8c3b3b" >select skill</text>
+<text x="586.0" y="104.1" font-size="12" text-anchor="start" font-weight="bold" font-style="italic" fill="#E58A2E" >stalled</text>
+<text x="586.0" y="127.3" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" >“drawer” → #734, #163, #408</text>
+<clipPath id="cmpmem"><rect x="586" y="136.4" width="32" height="19.2" rx="2"/></clipPath>
+<image x="586" y="136.4" width="32" height="19.2" href="assets/mem_6.jpg" xlink:href="assets/mem_6.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#cmpmem)"/>
+<rect x="586.0" y="136.4" width="32.0" height="19.2" rx="2" fill="none" stroke="#E58A2E" stroke-width="1.2" />
+<text x="625.0" y="150.5" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >vs</text>
+<clipPath id="obj734"><rect x="640" y="136.4" width="32" height="19.2" rx="2"/></clipPath>
+<image x="640" y="136.4" width="32" height="19.2" href="assets/obj_drawer734.jpg" xlink:href="assets/obj_drawer734.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#obj734)"/>
+<rect x="640.0" y="136.4" width="32.0" height="19.2" rx="2" fill="none" stroke="#3F9BBB" stroke-width="1.2" />
+<text x="680.0" y="150.5" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#3E9B4F" >✓</text>
+<text x="586.0" y="173.7" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" ><tspan fill='#3F9BBB' font-weight='bold'>#734</tspan></text>
+<text x="586.0" y="196.9" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" >close the drawer | <tspan fill='#3F9BBB' font-weight='bold'>#734</tspan></text>
+<rect x="470.0" y="241.0" width="282.0" height="343.0" rx="9" fill="white" stroke="#222222" stroke-width="1.6" />
+<text x="482.0" y="268.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >Plan Harness</text>
+<text x="740.0" y="268.0" font-size="13" text-anchor="end" font-weight="normal" font-style="normal" fill="#6b6b6b" >step 7 / 7</text>
+<rect x="476.0" y="475.8" width="270.0" height="53.2" rx="6" fill="#FFF0F0" stroke="#e3a5a5" stroke-width="1.0" />
+<circle cx="490" cy="291.6" r="8" fill="#B84A4C" stroke="#222222" stroke-width="0.9"/>
+<text x="490.0" y="296.1" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >1</text>
+<text x="504.0" y="296.6" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >pick up the T</text>
+<rect x="680.0" y="282.1" width="62.0" height="19.0" rx="9.5" fill="white" stroke="#D9686A" stroke-width="1.3" />
+<text x="711.0" y="295.6" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#D9686A" >T block</text>
+<circle cx="490" cy="319.7" r="8" fill="#5F676D" stroke="#222222" stroke-width="0.9"/>
+<text x="490.0" y="324.2" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >2</text>
+<text x="504.0" y="324.7" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >go to the kitchen drawer</text>
+<rect x="680.0" y="310.2" width="62.0" height="19.0" rx="9.5" fill="white" stroke="#3F9BBB" stroke-width="1.3" />
+<text x="711.0" y="323.7" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#3F9BBB" >drawer</text>
+<circle cx="490" cy="347.8" r="8" fill="#4E8F3A" stroke="#222222" stroke-width="0.9"/>
+<text x="490.0" y="352.3" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >3</text>
+<text x="504.0" y="352.8" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >place the T on the drawer</text>
+<rect x="680.0" y="338.3" width="62.0" height="19.0" rx="9.5" fill="white" stroke="#3F9BBB" stroke-width="1.3" />
+<text x="711.0" y="351.8" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#3F9BBB" >drawer</text>
+<circle cx="490" cy="375.9" r="8" fill="#2D7F9C" stroke="#222222" stroke-width="0.9"/>
+<text x="490.0" y="380.4" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >4</text>
+<text x="504.0" y="380.9" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >open the drawer</text>
+<rect x="680.0" y="366.4" width="62.0" height="19.0" rx="9.5" fill="white" stroke="#3F9BBB" stroke-width="1.3" />
+<text x="711.0" y="379.9" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#3F9BBB" >drawer</text>
+<circle cx="490" cy="404.0" r="8" fill="#B84A4C" stroke="#222222" stroke-width="0.9"/>
+<text x="490.0" y="408.5" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >5</text>
+<text x="504.0" y="409.0" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >pick up the T</text>
+<rect x="680.0" y="394.5" width="62.0" height="19.0" rx="9.5" fill="white" stroke="#D9686A" stroke-width="1.3" />
+<text x="711.0" y="408.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#D9686A" >T block</text>
+<circle cx="490" cy="432.1" r="8" fill="#4E8F3A" stroke="#222222" stroke-width="0.9"/>
+<text x="490.0" y="436.6" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >6</text>
+<text x="504.0" y="437.1" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >place the T</text>
+<rect x="680.0" y="422.6" width="62.0" height="19.0" rx="9.5" fill="white" stroke="#3F9BBB" stroke-width="1.3" />
+<text x="711.0" y="436.1" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#3F9BBB" >drawer</text>
+<circle cx="490" cy="460.2" r="8" fill="#2F8C6B" stroke="#222222" stroke-width="0.9"/>
+<text x="490.0" y="464.7" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >7</text>
+<text x="504.0" y="465.2" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" >close the drawer</text>
+<rect x="680.0" y="450.7" width="62.0" height="19.0" rx="9.5" fill="#E58A2E" stroke="#E58A2E" stroke-width="1.3" />
+<text x="711.0" y="464.2" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >stalled</text>
+<text x="488.0" y="493.3" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#b65454" >↳</text>
+<text x="504.0" y="493.3" font-size="13.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#6b6b6b" >move back 0.1 m · right 0.1 m · home arms</text>
+<rect x="476.0" y="503.9" width="270.0" height="25.1" rx="6" fill="#FFF3D1" stroke="#d9b54a" stroke-width="1.2" />
+<text x="488.0" y="521.4" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#b65454" >↳</text>
+<text x="504.0" y="521.4" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >close the drawer</text>
+<rect x="680.0" y="506.9" width="62.0" height="19.0" rx="9.5" fill="white" stroke="#3F9BBB" stroke-width="1.3" />
+<text x="711.0" y="520.4" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#3F9BBB" >#734</text>
+<rect x="476.0" y="540.0" width="270.0" height="32.0" rx="8" fill="#FFF3D1" stroke="#d9b54a" stroke-width="1.4" />
+<text x="486.0" y="561.5" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" ><tspan fill='#3F9BBB' font-weight='bold'>#734</tspan> ↦ <tspan font-style='italic'>p<tspan baseline-shift='sub' font-size='11'>k</tspan></tspan> = <tspan font-weight='bold'>{0.42 0.19 0.56}</tspan></text>
+<path d="M594.0,216.0 L611.0,225.0 L628.0,216.0 L628.0,228.0 L611.0,237.0 L594.0,228.0 Z" stroke="#222222" stroke-width="1.1" fill="white"    stroke-linejoin="round"/>
+<text x="639.0" y="231.5" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>𝒫</tspan> = {(<tspan font-style='italic'>s<tspan baseline-shift='sub' font-size='11'>k</tspan></tspan>, id<tspan baseline-shift='sub' font-size='11'><tspan font-style='italic'>k</tspan></tspan>)}</text>
+</g>
+<g id="act" inkscape:groupmode="layer" inkscape:label="Act">
+<rect x="770.0" y="8.0" width="322.0" height="584.0" rx="14" fill="#FFFAE8" stroke="#9a9a9a" stroke-width="1.2" />
+<text x="931.0" y="36.0" font-size="25" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222" >Act</text>
+<rect x="782.0" y="50.0" width="298.0" height="44.0" rx="9" fill="white" stroke="#222222" stroke-width="1.6" />
+<text x="792.0" y="67.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >episode</text>
+<rect x="844.0" y="59.0" width="7.7" height="10.0" rx="0" fill="#B84A4C" stroke="white" stroke-width="0.5" />
+<rect x="851.7" y="59.0" width="23.0" height="10.0" rx="0" fill="#5F676D" stroke="white" stroke-width="0.5" />
+<rect x="874.7" y="59.0" width="25.5" height="10.0" rx="0" fill="#4E8F3A" stroke="white" stroke-width="0.5" />
+<rect x="900.2" y="59.0" width="31.8" height="10.0" rx="0" fill="#2D7F9C" stroke="white" stroke-width="0.5" />
+<rect x="931.9" y="59.0" width="6.5" height="10.0" rx="0" fill="#B84A4C" stroke="white" stroke-width="0.5" />
+<rect x="938.5" y="59.0" width="1.0" height="10.0" rx="0" fill="#4E8F3A" stroke="white" stroke-width="0.5" />
+<rect x="939.4" y="59.0" width="12.6" height="10.0" rx="0" fill="#2F8C6B" stroke="white" stroke-width="0.5" />
+<rect x="952.0" y="59.0" width="5.2" height="10.0" rx="0" fill="#cfd4d8" stroke="white" stroke-width="0.5" />
+<rect x="957.2" y="59.0" width="19.9" height="10.0" rx="0" fill="#4E8F3A" stroke="white" stroke-width="0.5" />
+<rect x="977.1" y="59.0" width="14.4" height="10.0" rx="0" fill="#2F8C6B" stroke="white" stroke-width="0.5" />
+<rect x="991.4" y="59.0" width="4.1" height="10.0" rx="0" fill="#cfd4d8" stroke="white" stroke-width="0.5" />
+<rect x="995.6" y="59.0" width="15.4" height="10.0" rx="0" fill="#2F8C6B" stroke="white" stroke-width="0.5" />
+<rect x="1011.0" y="59.0" width="10.1" height="10.0" rx="0" fill="#cfd4d8" stroke="white" stroke-width="0.5" />
+<rect x="1021.0" y="59.0" width="26.1" height="10.0" rx="0" fill="#2F8C6B" stroke="white" stroke-width="0.5" />
+<rect x="1047.1" y="59.0" width="2.9" height="10.0" rx="0" fill="#2F8C6B" stroke="white" stroke-width="0.5" />
+<path d="M948.0,54 L956.0,54 L952.0,60 z" fill="#E58A2E" stroke="white" stroke-width="0.6"/>
+<path d="M973.1,54 L981.1,54 L977.1,60 z" fill="#E58A2E" stroke="white" stroke-width="0.6"/>
+<path d="M987.4,54 L995.4,54 L991.4,60 z" fill="#E58A2E" stroke="white" stroke-width="0.6"/>
+<path d="M1007.0,54 L1015.0,54 L1011.0,60 z" fill="#E58A2E" stroke="white" stroke-width="0.6"/>
+<path d="M1043.1,54 L1051.1,54 L1047.1,60 z" fill="#E58A2E" stroke="white" stroke-width="0.6"/>
+<line x1="1050.0" y1="55.0" x2="1050.0" y2="73.0" stroke="#222222" stroke-width="1.6"  />
+<text x="1054.0" y="68.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>t</tspan></text>
+<text x="844.0" y="83.0" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >0</text>
+<text x="898.8" y="83.0" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >2 min</text>
+<text x="953.7" y="83.0" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >4 min</text>
+<text x="1008.5" y="83.0" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >6 min</text>
+<path d="M794.0,74 L802.0,74 L798.0,80 z" fill="#E58A2E"/>
+<text x="805.0" y="80.0" font-size="11" text-anchor="start" font-weight="normal" font-style="italic" fill="#E58A2E" >stall</text>
+<clipPath id="acthead"><rect x="782" y="102" width="298" height="167.625" rx="6"/></clipPath>
+<image x="782" y="102" width="298" height="167.625" href="assets/act_head.jpg" xlink:href="assets/act_head.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#acthead)"/>
+<rect x="782.0" y="102.0" width="298.0" height="167.6" rx="6" fill="none" stroke="#222222" stroke-width="1.2" />
+<path d="M877.0,212.8 L881.6,207.2 L888.2,201.6 L895.6,197.5" stroke="white" stroke-width="6" fill="none"    stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M877.0,212.8 L881.6,207.2 L888.2,201.6 L895.6,197.5" stroke="#4A5BC4" stroke-width="3.2" fill="none"    stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="898.4" cy="196.1" r="10" fill="none" stroke="#222222" stroke-width="4.4"/>
+<line x1="904.4" y1="196.1" x2="913.4" y2="196.1" stroke="#222222" stroke-width="4.4"  />
+<line x1="892.4" y1="196.1" x2="883.4" y2="196.1" stroke="#222222" stroke-width="4.4"  />
+<line x1="898.4" y1="202.1" x2="898.4" y2="211.1" stroke="#222222" stroke-width="4.4"  />
+<line x1="898.4" y1="190.1" x2="898.4" y2="181.1" stroke="#222222" stroke-width="4.4"  />
+<circle cx="898.4" cy="196.1" r="10" fill="none" stroke="#F2C94C" stroke-width="2.4"/>
+<line x1="904.4" y1="196.1" x2="913.4" y2="196.1" stroke="#F2C94C" stroke-width="2.4"  />
+<line x1="892.4" y1="196.1" x2="883.4" y2="196.1" stroke="#F2C94C" stroke-width="2.4"  />
+<line x1="898.4" y1="202.1" x2="898.4" y2="211.1" stroke="#F2C94C" stroke-width="2.4"  />
+<line x1="898.4" y1="190.1" x2="898.4" y2="181.1" stroke="#F2C94C" stroke-width="2.4"  />
+<text x="915.4" y="186.1" font-size="16" text-anchor="start" font-weight="bold" font-style="normal" fill="#F2C94C" stroke="#222222" stroke-width="3" paint-order="stroke"><tspan font-style='italic'>p<tspan baseline-shift='sub' font-size='11'>k</tspan></tspan></text>
+<rect x="782.0" y="298.6" width="298.0" height="212.4" rx="12" fill="#FFE89F" stroke="#222222" stroke-width="1.6" />
+<text x="796.0" y="327.6" font-size="22" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" ><tspan font-style='italic'>π</tspan>-Atlas</text>
+<rect x="996.0" y="307.6" width="72.0" height="28.0" rx="6" fill="#C9D2F6" stroke="#222222" stroke-width="1.2" />
+<text x="1032.0" y="326.6" font-size="16" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>a<tspan baseline-shift='sub' font-size='11'>t:t+H</tspan></tspan></text>
+<path d="M1015.0,299.1 L1032.0,290.1 L1049.0,299.1 L1049.0,287.1 L1032.0,278.1 L1015.0,287.1 Z" stroke="#222222" stroke-width="1.1" fill="white"    stroke-linejoin="round"/>
+<rect x="808.0" y="344.6" width="246.0" height="124.4" rx="8" fill="#FFF6CC" stroke="#222222" stroke-width="1.2" />
+<rect x="816.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="834.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="852.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="870.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="888.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="906.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="924.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="942.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="960.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="978.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="996.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="1014.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="1032.7" y="349.6" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C9D2F6" stroke="#222222" stroke-width="0.9" />
+<rect x="816.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C0E5EF" stroke="#222222" stroke-width="0.9" />
+<rect x="834.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C0E5EF" stroke="#222222" stroke-width="0.9" />
+<rect x="852.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#C0E5EF" stroke="#222222" stroke-width="0.9" />
+<rect x="870.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#FFF3D1" stroke="#222222" stroke-width="0.9" />
+<rect x="888.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#FFF3D1" stroke="#222222" stroke-width="0.9" />
+<rect x="906.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#FFF3D1" stroke="#222222" stroke-width="0.9" />
+<rect x="924.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#F2C94C" stroke="#222222" stroke-width="0.9" />
+<rect x="942.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#F2C94C" stroke="#222222" stroke-width="0.9" />
+<rect x="960.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#B4E5A2" stroke="#222222" stroke-width="0.9" />
+<rect x="978.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#B4E5A2" stroke="#222222" stroke-width="0.9" />
+<rect x="996.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#E2E2E2" stroke="#222222" stroke-width="0.9" />
+<rect x="1014.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#E2E2E2" stroke="#222222" stroke-width="0.9" />
+<rect x="1032.7" y="456.0" width="12.6" height="8.0" rx="2.6666666666666665" fill="#E2E2E2" stroke="#222222" stroke-width="0.9" />
+<rect x="794.0" y="362.6" width="274.0" height="88.4" rx="9" fill="white" stroke="#222222" stroke-width="1.4" />
+<text x="931.0" y="412.8" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222" >Spatially Grounded VLA</text>
+<rect x="794.0" y="477.0" width="72.0" height="24.0" rx="5" fill="#C0E5EF" stroke="#222222" stroke-width="1.0" />
+<text x="830.0" y="493.4" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" >3 cams</text>
+<rect x="870.0" y="477.0" width="86.0" height="24.0" rx="5" fill="#FFF3D1" stroke="#222222" stroke-width="1.0" />
+<rect x="923.0" y="480.0" width="32.0" height="18.0" rx="4" fill="#F2C94C" stroke="none" stroke-width="0" />
+<text x="896.0" y="493.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>ℓ<tspan baseline-shift='sub' font-size='11'>k</tspan></tspan></text>
+<text x="938.0" y="493.5" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>p<tspan baseline-shift='sub' font-size='11'>k</tspan></tspan></text>
+<rect x="960.0" y="477.0" width="32.0" height="24.0" rx="5" fill="#B4E5A2" stroke="#222222" stroke-width="1.0" />
+<text x="976.0" y="493.6" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>q<tspan baseline-shift='sub' font-size='11'>t</tspan></tspan></text>
+<rect x="996.0" y="477.0" width="72.0" height="24.0" rx="5" fill="#E2E2E2" stroke="#222222" stroke-width="1.0" />
+<text x="1032.0" y="493.4" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#222222" >noise</text>
+<rect x="782.0" y="540.0" width="298.0" height="32.0" rx="8" fill="#FFF3D1" stroke="#d9b54a" stroke-width="1.4" />
+<text x="792.0" y="561.5" font-size="16" text-anchor="start" font-weight="normal" font-style="italic" fill="#222222" >“close the drawer <tspan font-weight='bold'>{0.42 0.19 0.56}</tspan>”</text>
+<path d="M914.0,536.0 L931.0,527.0 L948.0,536.0 L948.0,524.0 L931.0,515.0 L914.0,524.0 Z" stroke="#222222" stroke-width="1.1" fill="white"    stroke-linejoin="round"/>
+</g>
+<g id="reflect" inkscape:groupmode="layer" inkscape:label="Reflect">
+<rect x="1098.0" y="8.0" width="322.0" height="584.0" rx="14" fill="#F0FAF5" stroke="#9a9a9a" stroke-width="1.2" />
+<text x="1259.0" y="36.0" font-size="25" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222" >Reflect</text>
+<rect x="1110.0" y="50.0" width="298.0" height="200.0" rx="12" fill="#C7EFE0" stroke="#222222" stroke-width="1.6" />
+<text x="1122.0" y="74.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >Value function</text>
+<text x="1122.0" y="93.0" font-size="13" text-anchor="start" font-weight="normal" font-style="italic" fill="#222222" >spatial, Bellman · PaliGemma 3B</text>
+<rect x="1290.0" y="56.0" width="108.0" height="26.0" rx="6" fill="#F7CDB8" stroke="#222222" stroke-width="1.1" />
+<text x="1298.0" y="74.0" font-size="15" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>v<tspan baseline-shift='sub' font-size='11'>t:t+30</tspan></tspan></text>
+<rect x="1348.0" y="73.0" width="3.8" height="5.0" rx="0.8" fill="#E8613C" stroke="none" stroke-width="0" />
+<rect x="1353.6" y="71.0" width="3.8" height="7.0" rx="0.8" fill="#E8613C" stroke="none" stroke-width="0" />
+<rect x="1359.2" y="70.0" width="3.8" height="8.0" rx="0.8" fill="#E8613C" stroke="none" stroke-width="0" />
+<rect x="1364.8" y="68.0" width="3.8" height="10.0" rx="0.8" fill="#E8613C" stroke="none" stroke-width="0" />
+<rect x="1370.4" y="66.0" width="3.8" height="12.0" rx="0.8" fill="#E8613C" stroke="none" stroke-width="0" />
+<rect x="1376.0" y="65.0" width="3.8" height="13.0" rx="0.8" fill="#E8613C" stroke="none" stroke-width="0" />
+<rect x="1381.6" y="63.0" width="3.8" height="15.0" rx="0.8" fill="#E8613C" stroke="none" stroke-width="0" />
+<rect x="1387.2" y="62.0" width="3.8" height="16.0" rx="0.8" fill="#E8613C" stroke="none" stroke-width="0" />
+<rect x="1134.0" y="100.0" width="250.0" height="94.0" rx="8" fill="#E3F7EF" stroke="#222222" stroke-width="1.2" />
+<rect x="1142.7" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1161.1" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1179.4" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1197.7" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1216.0" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1234.3" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1252.6" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1270.9" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1289.2" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1307.5" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1325.8" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1344.1" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1362.4" y="103.5" width="12.8" height="6.0" rx="2.0" fill="#F7CDB8" stroke="#222222" stroke-width="0.9" />
+<rect x="1142.7" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1161.1" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1179.4" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1197.7" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1216.0" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1234.3" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1252.6" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1270.9" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1289.2" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1307.5" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1325.8" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1344.1" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1362.4" y="184.5" width="12.8" height="6.0" rx="2.0" fill="white" stroke="#222222" stroke-width="0.9" />
+<rect x="1120.0" y="113.0" width="278.0" height="68.0" rx="9" fill="white" stroke="#222222" stroke-width="1.4" />
+<text x="1259.0" y="144.0" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222" >VLM backbone</text>
+<text x="1259.0" y="163.0" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >+ value-chunk tokens</text>
+<clipPath id="hist0"><rect x="1120" y="202" width="22" height="13" rx="1.5"/></clipPath>
+<image x="1120" y="202" width="22" height="13" href="assets/hist_2.jpg" xlink:href="assets/hist_2.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#hist0)"/>
+<rect x="1120.0" y="202.0" width="22.0" height="13.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="hist1"><rect x="1144" y="202" width="22" height="13" rx="1.5"/></clipPath>
+<image x="1144" y="202" width="22" height="13" href="assets/hist_3.jpg" xlink:href="assets/hist_3.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#hist1)"/>
+<rect x="1144.0" y="202.0" width="22.0" height="13.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="hist2"><rect x="1168" y="202" width="22" height="13" rx="1.5"/></clipPath>
+<image x="1168" y="202" width="22" height="13" href="assets/hist_4.jpg" xlink:href="assets/hist_4.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#hist2)"/>
+<rect x="1168.0" y="202.0" width="22.0" height="13.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="hist3"><rect x="1192" y="202" width="22" height="13" rx="1.5"/></clipPath>
+<image x="1192" y="202" width="22" height="13" href="assets/hist_5.jpg" xlink:href="assets/hist_5.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#hist3)"/>
+<rect x="1192.0" y="202.0" width="22.0" height="13.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="hist4"><rect x="1216" y="202" width="22" height="13" rx="1.5"/></clipPath>
+<image x="1216" y="202" width="22" height="13" href="assets/hist_6.jpg" xlink:href="assets/hist_6.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#hist4)"/>
+<rect x="1216.0" y="202.0" width="22.0" height="13.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<text x="1120.0" y="238.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" >history, 16 × 0.5 s</text>
+<clipPath id="vfe_obs"><rect x="1244" y="198" width="38" height="21" rx="2"/></clipPath>
+<image x="1244" y="198" width="38" height="21" href="assets/obs_head.jpg" xlink:href="assets/obs_head.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#vfe_obs)"/>
+<rect x="1244.0" y="198.0" width="38.0" height="21.0" rx="2" fill="none" stroke="#222222" stroke-width="1.2" />
+<text x="1263.0" y="238.0" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>o<tspan baseline-shift='sub' font-size='11'>t</tspan></tspan></text>
+<rect x="1286.0" y="198.0" width="76.0" height="22.0" rx="5" fill="#FFF3D1" stroke="#222222" stroke-width="1.0" />
+<text x="1324.0" y="213.4" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>ℓ<tspan baseline-shift='sub' font-size='11'>k</tspan></tspan> ⊕ {xyz}</text>
+<rect x="1366.0" y="198.0" width="30.0" height="22.0" rx="5" fill="white" stroke="#222222" stroke-width="1.0" />
+<text x="1381.0" y="213.2" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>q<tspan baseline-shift='sub' font-size='11'>t</tspan></tspan></text>
+<text x="1336.0" y="238.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >subtask + target</text>
+<rect x="1110.0" y="258.0" width="298.0" height="106.0" rx="8" fill="white" stroke="#222222" stroke-width="1.2" />
+<text x="1120.0" y="277.0" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >EMA (τ = 4.25 s)</text>
+<rect x="1285.4" y="286.0" width="113.8" height="56.0" rx="0" fill="#E58A2E" stroke="none" stroke-width="0" fill-opacity="0.14"/>
+<line x1="1140.0" y1="342.0" x2="1396.0" y2="342.0" stroke="#222222" stroke-width="1.0"  />
+<line x1="1140.0" y1="342.0" x2="1140.0" y2="286.0" stroke="#222222" stroke-width="1.0"  />
+<text x="1135.0" y="346.0" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#6b6b6b" >0</text>
+<text x="1135.0" y="290.0" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#6b6b6b" >1</text>
+<text x="1140.0" y="356.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >0</text>
+<text x="1225.3" y="356.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >15</text>
+<text x="1310.7" y="356.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >30</text>
+<text x="1396.0" y="356.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#6b6b6b" >45</text>
+<text x="1396.0" y="356.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#6b6b6b" dx="6">s</text>
+<line x1="1140.0" y1="302.8" x2="1396.0" y2="302.8" stroke="#6b6b6b" stroke-width="1.0" stroke-dasharray="4,3" />
+<text x="1396.0" y="298.8" font-size="12" text-anchor="end" font-weight="normal" font-style="normal" fill="#6b6b6b" >0.7</text>
+<path d="M1146.6,333.3 L1152.6,325.8 L1158.4,320.0 L1164.2,314.6 L1170.0,309.6 L1175.8,308.1 L1181.8,306.1 L1188.1,306.5 L1194.3,301.4 L1200.1,307.7 L1205.8,306.0 L1211.6,307.8 L1217.7,301.1 L1223.5,297.9 L1229.7,291.6" stroke="#3E9B4F" stroke-width="1.0" fill="none"    stroke-opacity="0.3" stroke-linejoin="round"/>
+<path d="M1146.3,341.8 L1152.3,341.5 L1158.1,341.3 L1163.9,341.4 L1169.7,341.0 L1175.5,333.3 L1181.6,342.0 L1187.6,342.0 L1194.2,342.0 L1200.3,342.0 L1206.1,341.4 L1211.9,337.8 L1217.7,341.4 L1223.5,341.8 L1229.3,341.4 L1235.1,341.8 L1241.0,341.1 L1246.8,340.3 L1252.6,328.5 L1258.7,333.2 L1264.5,324.3 L1270.3,335.5 L1276.1,331.7 L1282.0,314.9 L1287.8,331.8 L1293.6,335.4 L1299.4,324.6 L1305.2,323.4 L1311.0,326.8 L1316.9,314.9 L1322.7,318.8 L1328.8,334.9 L1334.6,339.8 L1340.4,339.4 L1346.2,337.7 L1352.0,337.7 L1357.8,329.3 L1363.5,318.0 L1369.6,320.7 L1375.4,325.2 L1381.2,324.8 L1387.0,336.7 L1393.0,333.8 L1399.2,319.1" stroke="#E58A2E" stroke-width="1.0" fill="none"    stroke-opacity="0.3" stroke-linejoin="round"/>
+<path d="M1146.6,333.3 L1152.6,331.6 L1158.4,329.1 L1164.2,326.0 L1170.0,322.5 L1175.8,319.5 L1181.8,316.6 L1188.1,314.2 L1194.3,311.3 L1200.1,310.6 L1205.8,309.6 L1211.6,309.2 L1217.7,307.4 L1223.5,305.4 L1229.7,302.3" stroke="#3E9B4F" stroke-width="2.2" fill="none"    stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M1146.3,341.8 L1152.3,341.7 L1158.1,341.6 L1163.9,341.6 L1169.7,341.5 L1175.5,339.7 L1181.6,340.2 L1187.6,340.6 L1194.2,340.9 L1200.3,341.2 L1206.1,341.2 L1211.9,340.5 L1217.7,340.7 L1223.5,340.9 L1229.3,341.0 L1235.1,341.2 L1241.0,341.2 L1246.8,341.0 L1252.6,338.3 L1258.7,337.2 L1264.5,334.4 L1270.3,334.7 L1276.1,334.0 L1282.0,329.9 L1287.8,330.3 L1293.6,331.4 L1299.4,329.9 L1305.2,328.5 L1311.0,328.2 L1316.9,325.3 L1322.7,323.9 L1328.8,326.4 L1334.6,329.3 L1340.4,331.4 L1346.2,332.8 L1352.0,333.8 L1357.8,332.8 L1363.5,329.7 L1369.6,327.7 L1375.4,327.2 L1381.2,326.7 L1387.0,328.8 L1393.0,329.9 L1399.2,327.5" stroke="#E58A2E" stroke-width="2.2" fill="none"    stroke-opacity="1" stroke-linejoin="round"/>
+<circle cx="1229.7" cy="302.8" r="4" fill="#3E9B4F" stroke="white" stroke-width="1"/>
+<text x="1235.7" y="296.8" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#3E9B4F" >success</text>
+<circle cx="1399.2" cy="327.5" r="4" fill="#E58A2E" stroke="white" stroke-width="1"/>
+<text x="1393.2" y="321.5" font-size="12.5" text-anchor="end" font-weight="bold" font-style="normal" fill="#E58A2E" >stall</text>
+<line x1="1242.0" y1="273.0" x2="1256.0" y2="273.0" stroke="#3E9B4F" stroke-width="2"  />
+<text x="1259.0" y="277.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" >pick up T</text>
+<line x1="1308.0" y1="273.0" x2="1322.0" y2="273.0" stroke="#E58A2E" stroke-width="2"  />
+<text x="1325.0" y="277.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" >close drawer</text>
+<text x="1110.0" y="389.0" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >Outcome</text>
+<rect x="1176.0" y="372.0" width="52.0" height="24.0" rx="12" fill="#3E9B4F" stroke="#3E9B4F" stroke-width="1.4" />
+<text x="1202.0" y="389.0" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >success</text>
+<rect x="1232.0" y="372.0" width="52.0" height="24.0" rx="12" fill="white" stroke="#D0473F" stroke-width="1.4" />
+<text x="1258.0" y="389.0" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#D0473F" >fail</text>
+<rect x="1288.0" y="372.0" width="52.0" height="24.0" rx="12" fill="#E58A2E" stroke="#E58A2E" stroke-width="1.4" />
+<text x="1314.0" y="389.0" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >stall</text>
+<rect x="1344.0" y="372.0" width="52.0" height="24.0" rx="12" fill="white" stroke="#9a9a9a" stroke-width="1.4" />
+<text x="1370.0" y="389.0" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#9a9a9a" >none</text>
+<path d="M1258,396 L1258,403 L1314,403 L1314,396" stroke="#D0473F" stroke-width="1.4" fill="none"    />
+<path d="M1269.0,407.0 L1286.0,416.0 L1303.0,407.0 L1303.0,419.0 L1286.0,428.0 L1269.0,419.0 Z" stroke="#D0473F" stroke-width="1.1" fill="white"    stroke-linejoin="round"/>
+<rect x="1110.0" y="432.0" width="298.0" height="94.0" rx="8" fill="white" stroke="#222222" stroke-width="1.2" />
+<text x="1120.0" y="451.0" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#222222" >Short-term memory <tspan font-style='italic'>ℛ<tspan baseline-shift='sub' font-size='11'>k</tspan></tspan></text>
+<text x="1398.0" y="451.0" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#E58A2E" >close drawer</text>
+<text x="1122.0" y="475.0" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>o<tspan baseline-shift='sub' font-size='11'>1:t</tspan></tspan></text>
+<clipPath id="mem0"><rect x="1154" y="461" width="32" height="18" rx="1.5"/></clipPath>
+<image x="1154" y="461" width="32" height="18" href="assets/mem_0.jpg" xlink:href="assets/mem_0.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#mem0)"/>
+<rect x="1154.0" y="461.0" width="32.0" height="18.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="mem1"><rect x="1188" y="461" width="32" height="18" rx="1.5"/></clipPath>
+<image x="1188" y="461" width="32" height="18" href="assets/mem_1.jpg" xlink:href="assets/mem_1.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#mem1)"/>
+<rect x="1188.0" y="461.0" width="32.0" height="18.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="mem2"><rect x="1222" y="461" width="32" height="18" rx="1.5"/></clipPath>
+<image x="1222" y="461" width="32" height="18" href="assets/mem_2.jpg" xlink:href="assets/mem_2.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#mem2)"/>
+<rect x="1222.0" y="461.0" width="32.0" height="18.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="mem3"><rect x="1256" y="461" width="32" height="18" rx="1.5"/></clipPath>
+<image x="1256" y="461" width="32" height="18" href="assets/mem_3.jpg" xlink:href="assets/mem_3.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#mem3)"/>
+<rect x="1256.0" y="461.0" width="32.0" height="18.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="mem4"><rect x="1290" y="461" width="32" height="18" rx="1.5"/></clipPath>
+<image x="1290" y="461" width="32" height="18" href="assets/mem_4.jpg" xlink:href="assets/mem_4.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#mem4)"/>
+<rect x="1290.0" y="461.0" width="32.0" height="18.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="mem5"><rect x="1324" y="461" width="32" height="18" rx="1.5"/></clipPath>
+<image x="1324" y="461" width="32" height="18" href="assets/mem_5.jpg" xlink:href="assets/mem_5.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#mem5)"/>
+<rect x="1324.0" y="461.0" width="32.0" height="18.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<clipPath id="mem6"><rect x="1358" y="461" width="32" height="18" rx="1.5"/></clipPath>
+<image x="1358" y="461" width="32" height="18" href="assets/mem_6.jpg" xlink:href="assets/mem_6.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#mem6)"/>
+<rect x="1358.0" y="461.0" width="32.0" height="18.0" rx="1.5" fill="none" stroke="#6b6b6b" stroke-width="1.2" />
+<text x="1122.0" y="514.0" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#222222" ><tspan font-style='italic'>v<tspan baseline-shift='sub' font-size='11'>1:t</tspan></tspan></text>
+<line x1="1154.0" y1="518.0" x2="1390.0" y2="518.0" stroke="#b5b5b5" stroke-width="0.9"  />
+<path d="M1159.7,517.9 L1165.2,517.7 L1170.5,517.6 L1175.8,517.6 L1181.0,517.4 L1186.3,512.7 L1191.9,518.0 L1197.4,518.0 L1203.3,518.0 L1208.9,518.0 L1214.2,517.7 L1219.5,515.5 L1224.8,517.7 L1230.0,517.9 L1235.3,517.6 L1240.6,517.9 L1245.9,517.5 L1251.2,517.0 L1256.5,509.8 L1262.1,512.7 L1267.4,507.3 L1272.7,514.1 L1278.0,511.7 L1283.3,501.5 L1288.6,511.8 L1293.9,514.0 L1299.1,507.4 L1304.4,506.7 L1309.7,508.8 L1315.0,501.5 L1320.3,503.9 L1325.9,513.7 L1331.2,516.7 L1336.5,516.4 L1341.8,515.4 L1347.1,515.4 L1352.3,510.3 L1357.5,503.5 L1363.1,505.1 L1368.3,507.8 L1373.6,507.6 L1378.9,514.8 L1384.4,513.0 L1390.0,504.1" stroke="#E58A2E" stroke-width="1.4" fill="none"    stroke-linejoin="round"/>
+<path d="M1242.0,530.0 L1259.0,539.0 L1276.0,530.0 L1276.0,542.0 L1259.0,551.0 L1242.0,542.0 Z" stroke="#222222" stroke-width="1.1" fill="white"    stroke-linejoin="round"/>
+<rect x="1110.0" y="555.0" width="298.0" height="29.0" rx="8" fill="#FFC5C5" stroke="#222222" stroke-width="1.4" />
+<text x="1259.0" y="576.0" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222222" >Plan</text>
+</g>
+<g id="interfaces" inkscape:groupmode="layer" inkscape:label="Interfaces">
+<path d="M444.5,72.0 L456.5,72.0 L465.5,89 L456.5,106.0 L444.5,106.0 L453.5,89 Z" stroke="#222222" stroke-width="1.1" fill="white"    stroke-linejoin="round"/>
+<path d="M756.5,539.0 L768.5,539.0 L777.5,556.0 L768.5,573.0 L756.5,573.0 L765.5,556.0 Z" stroke="#222222" stroke-width="1.1" fill="white"    stroke-linejoin="round"/>
+<path d="M1084.5,168.8125 L1096.5,168.8125 L1105.5,185.8125 L1096.5,202.8125 L1084.5,202.8125 L1093.5,185.8125 Z" stroke="#222222" stroke-width="1.1" fill="white"    stroke-linejoin="round"/>
+</g>
+<g id="order" inkscape:groupmode="layer" inkscape:label="Order">
+<circle cx="21.0" cy="51.0" r="10.5" fill="#222222" stroke="white" stroke-width="1.5"/>
+<text x="21.0" y="56.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >1</text>
+<circle cx="21.0" cy="189.0" r="10.5" fill="#222222" stroke="white" stroke-width="1.5"/>
+<text x="21.0" y="194.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >2</text>
+<circle cx="471.0" cy="51.0" r="10.5" fill="#222222" stroke="white" stroke-width="1.5"/>
+<text x="471.0" y="56.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >3</text>
+<circle cx="471.0" cy="242.0" r="10.5" fill="#222222" stroke="white" stroke-width="1.5"/>
+<text x="471.0" y="247.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >4</text>
+<circle cx="783.0" cy="299.6" r="10.5" fill="#222222" stroke="white" stroke-width="1.5"/>
+<text x="783.0" y="304.6" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >5</text>
+<circle cx="1111.0" cy="51.0" r="10.5" fill="#222222" stroke="white" stroke-width="1.5"/>
+<text x="1111.0" y="56.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >6</text>
+<circle cx="1111.0" cy="259.0" r="10.5" fill="#222222" stroke="white" stroke-width="1.5"/>
+<text x="1111.0" y="264.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >7</text>
+<circle cx="1111.0" cy="433.0" r="10.5" fill="#222222" stroke="white" stroke-width="1.5"/>
+<text x="1111.0" y="438.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="white" >8</text>
+</g>
+</svg>

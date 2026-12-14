@@ -1,0 +1,22 @@
+\begin{abstract}
+Long-horizon mobile manipulation requires a robot
+to act across rooms in scenes that keep changing. While agentic planning and explicit spatial grounding have each advanced long-horizon mobile manipulation, unifying them within a single dynamic framework remains underexplored. We present \Cartographer,
+an agentic mobile manipulation system in which an LLM planner
+composes atomic skills over a 3D scene graph built from a continuously
+updated map, and passes each skill a spatial target.
+Manipulation and navigation skills are executed by a single policy, \PiAtlas,
+a VLA fine-tuned to take the target's pose in the robot's base frame,
+and a learned monitor tells the planner when to advance or replan.
+Because the policy sees only a robot-relative pose rather than the map,
+changes in object placement reduce to reaching a relative
+location and executing a short-horizon skill once the target is in view.
+We hypothesize that using spatial information explicitly at every stage of this
+perceive--plan--act--reflect loop improves mobile manipulation: specifically, that pose
+conditioning improves skill execution over language-only and dense-map
+conditioning, and that the full system completes long-horizon tasks more reliably
+than prior systems. In preliminary real-world trials, \Cartographer achieves a higher
+success rate than two prior systems on each of three long-horizon tasks, and
+\PiAtlas outperforms language-only and dense-map conditioning. We outline a larger
+evaluation, with more rollouts, tasks, and variations, to test these hypotheses and
+the system's generalization.
+\end{abstract}
