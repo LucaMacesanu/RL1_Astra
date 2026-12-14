@@ -1,0 +1,142 @@
+\section{Experiments and Results}
+\label{sec:experiments}
+
+We evaluate (i) how well the identified actuator model predicts the real joints,
+(ii) the policies in simulation, and (iii) the policies on \Astra.
+
+\subsection{Actuator model accuracy}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\linewidth, height=4.3cm, bar width=7pt,
+  symbolic x coords={Hip,Thigh,Knee}, xtick=data,
+  ymin=0, ymax=1.4, ylabel={Joint error ($^\circ$ RMS)},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\footnotesize,draw=none},
+  nodes near coords, nodes near coords style={font=\tiny},
+  every node near coord/.append style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  enlarge x limits=0.25, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+]
+\addplot[fill=gray!30] coordinates {(Hip,0.72) (Thigh,1.10) (Knee,1.24)};
+\addplot[fill=violet!35] coordinates {(Hip,0.60) (Thigh,0.47) (Knee,0.68)};
+\addplot[fill=violet!80!black] coordinates {(Hip,0.32) (Thigh,0.25) (Knee,0.54)};
+\legend{No actuator model, Damped spring, PACE fit}
+\end{axis}
+\end{tikzpicture}
+\caption{Joint-tracking error of the simulated actuator against the real one on
+8 held-out chirp runs (lower is better). The knees are friction-dominated
+(1.9--2.6\,N\,m), and the four legs agree.}
+\label{fig:pace}
+\end{figure}
+
+Fig.~\ref{fig:pace} reports the RMS error between measured and simulated joint
+angles on held-out runs. Averaged over the three joints, PACE reaches
+0.37$^\circ$, against 0.58$^\circ$ for the damped-spring model, and it is the
+best model for every joint. The knee remains the hardest joint: its friction is
+large (1.9--2.6\,N\,m), and the belt adds compliance that the model does not
+contain.
+\TODO{per-leg table in the appendix? fitted parameter values}
+
+\subsection{Simulation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/sim/coded_strobe.png}\\[-1mm]
+  {\footnotesize (a) Coded IK trot, forward clip replayed on the model}\\[1mm]
+  \includegraphics[width=0.49\linewidth]{figures/sim/ppo_stairs.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/sim/ppo_collapse.png}\\[-1mm]
+  {\footnotesize (b) PPO: stairs (left); a gait that collapsed late in training (right)}\\[1mm]
+  \includegraphics[width=0.32\linewidth]{figures/sim/sm_forward.png}\hfill
+  \includegraphics[width=0.32\linewidth]{figures/sim/sm_turn.png}\hfill
+  \includegraphics[width=0.32\linewidth]{figures/sim/sm_curve.png}\\[-1mm]
+  {\footnotesize (c) SuperMimic: forward, turn, curve}
+  \caption{Policies in simulation. \TODO{decide which panels to keep for space}}
+  \label{fig:sim}
+\end{figure}
+
+\textbf{PPO.} We trained 16 PPO variants and evaluated them on simulated
+obstacle courses (stairs, rough ground, height-field slopes); 5 of the 14
+evaluated variants finished the course. In simulation, the best policy tracks a
+0.6\,m/s forward command at 0.53\,m/s. Some variants collapsed late in training
+(Fig.~\ref{fig:sim}b).
+\TODO{check 16 vs.\ 14 variants; what distinguishes the variants}
+
+\textbf{SuperMimic.} Trained on \Astra's clips, SuperMimic tracks them in simulation
+without falls on all 131 clips (Fig.~\ref{fig:sim}c). The latest variant,
+W\_clean, trained with the PACE actuator model and the measured mass and delay,
+passes all our simulation checks with a peak joint torque of 19\,N\,m, below
+the 30\,N\,m cap.
+\TODO{define the simulation checks; tracking error numbers}
+
+\subsection{Hardware}
+
+\begin{figure*}[t]
+  \centering
+  \setlength{\tabcolsep}{1pt}
+  \begin{tabular}{@{}c ccc@{}}
+  \rotatebox{90}{\scriptsize\ PPO, foam} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/ppofoam_a.jpg} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/ppofoam_b.jpg} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/ppofoam_c.jpg} \\
+  \rotatebox{90}{\scriptsize\ SM, hard floor} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smwalk_a.jpg} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smwalk_b.jpg} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smwalk_c.jpg} \\
+  \end{tabular}\hfill
+  \begin{tabular}{@{}c ccc@{}}
+  \rotatebox{90}{\scriptsize\ SM, foam} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smfoam_a.jpg} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smfoam_b.jpg} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smfoam_c.jpg} \\
+  \rotatebox{90}{\scriptsize\ SM (early), turn} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smturn_a.jpg} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smturn_b.jpg} &
+  \includegraphics[width=0.15\linewidth]{figures/hw/smturn_c.jpg} \\
+  \end{tabular}
+  \caption{\textbf{On the real robot.} PPO standing on foam tips at 6.2\,s and
+  collapses by 8.5\,s. SuperMimic (SM) walks the forward clip on a hard floor
+  (0.47\,m) and on foam. An early SuperMimic policy turning in place lets the
+  rear sag after $\sim$2\,s.}
+  \label{fig:hw}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{Outcomes on \Astra.}
+  \label{tab:hw}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & Coded IK & PPO & SuperMimic \\
+    \midrule
+    Stand (hard floor) & \checkmark & \checkmark\ 30\,s & \checkmark\ tilt $\le 1.5^\circ$ \\
+    Stand / walk on foam & -- & falls & walks \\
+    Forward (1.0\,m clip) & 1.0\,m & $\approx 0$\,m & 0.47\,m \\
+    Turn in place & \checkmark & -- & \checkmark\ 60$^\circ$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Tab.~\ref{tab:hw} and Fig.~\ref{fig:hw} summarize the hardware tests.
+\TODO{protocol: number of trials per test, how distance and tilt were measured}
+
+\textbf{PPO.} With a zero velocity command, the PPO policy stands for 30\,s on a
+hard floor with roll and pitch within $\pm1.5^\circ$ and absorbs small pushes.
+On a foam mattress it leans onto one diagonal and falls within seconds, and it
+does not produce forward motion ($\approx 0$\,m).
+
+\textbf{SuperMimic.} The SuperMimic policy holds the standing posture with tilt
+at most 1.5$^\circ$ and knee torques at most 16\,N\,m. Replaying the forward clip,
+it walks on foam (pitch $\pm3.6^\circ$, roll $\pm2^\circ$) and, repeatably, on
+the hard floor, covering 0.47\,m against 1.0\,m for the coded gait: the rear legs
+lift about half as high as in the reference. An earlier policy let the rear of
+the robot sag when turning in place (rear knees to $-92^\circ$, pitch $-10^\circ$),
+and raising the torque cap to 36\,N\,m did not help. The cause was the mismatch
+between the training model (17\,kg, centred COM) and the real robot (19.05\,kg,
+COM 4\,cm back). Adding standing terms to the objective reduced the pitch while
+turning from 12.1$^\circ$ to 5.9$^\circ$, and the policy turns 60$^\circ$ in place.
+
+\textbf{Discussion.} \TODO{Why does imitation transfer better than PPO here?
+E.g.\ the reference is a gait already known to work on the real hardware,
+so the policy stays close to feasible motions; PPO's gait exploits simulator
+details (narrow stance, unmodelled friction). What does the actuator model buy?}

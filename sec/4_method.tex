@@ -1,0 +1,94 @@
+\section{Methodology}
+\label{sec:method}
+
+% Pipeline: build -> characterize actuators -> train in sim (PPO, SuperMimic) -> deploy.
+\TODO{method overview figure: build $\to$ PACE identification $\to$ training in
+simulation $\to$ deployment}
+
+\subsection{The robot}
+\label{sec:robot}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[height=4.2cm]{figures/robot/robot_exploded.png}\hfill
+  \includegraphics[height=4.2cm]{figures/robot/cycloid_exploded.png}
+  \caption{\textbf{Left:} exploded view of \Astra from its CAD: trunk with the
+  four ab/ad actuators, hip-pitch actuator, thigh carrying the knee actuator
+  (1:1 belt to the knee), and calf with a TPU foot.
+  \textbf{Right:} schematic of the 10:1 cycloidal actuator (generic proportions):
+  output disc with 6 pins, two 10-lobe cycloid discs, housing with 11 ring pins,
+  eccentric input with two cams 180$^\circ$ apart, and an EaglePower 8308 motor.}
+  \label{fig:robot}
+\end{figure}
+
+\Astra (Fig.~\ref{fig:robot}) has 12 actuated joints, three per leg: hip
+abduction/adduction, hip pitch and knee. All twelve joints use the same actuator:
+an EaglePower 8308 brushless motor (90\,KV) with a custom 10:1 cycloidal reducer;
+the knee actuator sits on the thigh and drives the knee through a 1:1 belt.
+Each motor is driven by a moteus r4.11 controller with a motor-side encoder only,
+so the measured joint angle includes the reducer's backlash, which we measured
+at 1.4$^\circ$. The controllers communicate over CAN-FD through a pi3hat with a
+Raspberry Pi~4, which runs the policy. The robot, with its 8S battery, weighs
+19.05\,kg, and its centre of mass (COM) is 4\,cm behind the geometric centre of
+the trunk. Joints run PD control on the controllers with
+$k_p = 50, 50, 80$\,N\,m/rad and $k_d = 2.0, 2.0, 3.2$\,N\,m\,s/rad
+(ab/ad, hip, knee), under a 30\,N\,m torque cap.
+\TODO{cost, materials / manufacturing (3D printed?), joint ranges, policy rate}
+
+\subsection{Actuator identification}
+\label{sec:pace}
+
+Simulators model a joint as an ideal torque source; the real cycloidal actuators
+add friction, reflected rotor inertia (armature), damping and communication
+delay. We identify these parameters with PACE~\cite{pace}. With the robot lifted
+so that one leg is free, each joint tracks a 0.1--8\,Hz chirp at the
+policy's PD gains while the other joints are held stiff, and we log commanded and
+measured joint positions for all four legs.
+CMA-ES~\cite{hansen2016cma} then searches for the per-joint friction, armature,
+damping and delay that make the simulated joint reproduce the measured
+trajectory under the same commands. We compare against a damped-spring model
+(the PD loop with the nominal friction from the robot configuration) and against
+no actuator model.
+\TODO{state the objective precisely; which runs were used for fitting vs
+held out (12 runs collected, 8 held out)}
+
+\subsection{Reference motion: coded IK trot}
+\label{sec:coded}
+
+Before learning, \Astra walked with a hand-tuned trot computed by inverse
+kinematics (IK) from foot trajectories. We recorded 130 clips (638\,s) of this
+gait on the robot, covering forward walking, turning and curves; for example the
+forward clip moves the robot 1.0\,m in 6.3\,s
+(Fig.~\ref{fig:sim}a). These clips serve as both a baseline and the reference
+motions for imitation.
+\TODO{how foot trajectories are generated; gait parameters}
+
+\subsection{PPO: learning a gait from rewards}
+\label{sec:ppo}
+
+Our first approach follows the standard recipe of~\cite{rudin2022learning}:
+PPO~\cite{schulman2017ppo} trains a policy that tracks a commanded base velocity,
+with additional reward terms that shape the gait and penalize torque. Training
+uses 4,096 parallel robots and a rough-terrain curriculum
+(Fig.~\ref{fig:sim}b).
+\TODO{simulator, observation and action spaces, reward terms and weights,
+domain randomization, network size, training time}
+
+\subsection{SuperMimic: imitating the coded gait}
+\label{sec:supermimic}
+
+Our second approach, SuperMimic~\cite{liao2026supermimic}, trains a policy
+$\pi_\theta$ to track the reference clips. It alternates three steps: (1) collect
+data in the simulator with the current policy; (2) fit a differentiable world
+model $f_\omega$ to the collected transitions; and (3) improve the policy by
+backpropagating the imitation objective through rollouts imagined with $f_\omega$.
+We add standing terms to the objective so the robot holds its nominal posture
+before and after a clip. Our latest variant (W\_clean) trains in a simulator
+with the PACE actuator parameters and the robot's measured mass and delay.
+\TODO{tracking objective, observations, which clips; standing terms; ED vs.\ W\_clean
+differences}
+
+\subsection{Deployment}
+\label{sec:deploy}
+\TODO{policy export, control loop on the Pi, safety layer (torque cap,
+tilt cut-off, e-stop), how a test starts (held, then lowered)}

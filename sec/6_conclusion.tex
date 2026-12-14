@@ -1,0 +1,16 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built \Astra, a quadruped with twelve custom cycloidal actuators, identified
+its actuators with PACE, and trained walking policies for it entirely in
+simulation. Fitting the simulator to the real actuators and imitating a gait the
+robot already walks gave \Astra its first learned walk, which a policy learned
+from velocity rewards alone did not achieve.
+
+\textbf{Limitations and future work.}
+The SuperMimic policy takes short steps, covering about half of the reference
+clip's distance. The policies were trained before we measured the robot's mass
+and centre of mass, and the latest policy trained with the measured values and
+the PACE actuator model (W\_clean) has only been tested in simulation so far.
+\TODO{update after the W\_clean hardware test; add next steps: longer
+clips, velocity commands, rough terrain, an output-side encoder to remove backlash.}
